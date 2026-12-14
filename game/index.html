@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Stickroids: The Stillness</title>
+<title>Stickroids: The Stillness (Beta)</title>
 <meta name="claude:search" content="A browser roguelite action game starring six coloured stickman heroes. Pick a hero, protect the white stickman YOU, fight waves of enemies through nine floors and three bosses, choose an upgrade after each floor and spend Grit on permanent upgrades between runs. Dark industrial hall with haze, sun shafts and coloured auras; plays like an arena survivor game with keyboard or touch controls.">
 <meta property="og:title" content="Stickroids: The Stillness">
 <meta property="og:description" content="Pick a Stickroid, protect YOU and break the Stillness. A free roguelite you can play in your browser.">
@@ -77,6 +77,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .screen.menu{justify-content:flex-start}
 h1{margin:4vh 0 0;font-weight:400;font-size:clamp(40px,9vw,92px);letter-spacing:.32em;line-height:1.05;text-indent:.32em;text-align:center;text-shadow:0 0 28px rgba(236,232,225,.5),0 0 70px rgba(236,232,225,.15)}
 .sub{letter-spacing:.55em;text-indent:.55em;color:var(--dim);font-size:clamp(12px,2vw,16px);margin:10px 0 6px;text-align:center}
+.beta{font-size:11px;letter-spacing:.3em;text-indent:.3em;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--dim);margin-top:4px}
 .lore{max-width:560px;text-align:center;color:#b8b3aa;margin:8px 0 18px;font-size:14px}
 #roster{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;width:min(1060px,100%)}
 @media(max-width:820px){#roster{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -103,6 +104,7 @@ h1{margin:4vh 0 0;font-weight:400;font-size:clamp(40px,9vw,92px);letter-spacing:
 <div id="menu" class="screen menu">
   <h1>STICKROIDS</h1>
   <div class="sub">THE STILLNESS</div>
+  <div class="beta">PROTOTYPE · BETA</div>
   <p class="lore">THE VOID has frozen the city. Pick a Stickroid, keep YOU standing and fight through nine floors. Fill the meter, say VAI, turn your Persona on.</p>
   <div id="roster"></div>
   <div id="detail"></div>
