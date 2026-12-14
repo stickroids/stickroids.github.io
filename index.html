@@ -99,6 +99,15 @@ h1{margin:18px 0 4px;font:400 34px/1.05 'Share Tech Mono',monospace;letter-spaci
 
 <p class="sec">TOOLS I USE</p>
 <a class="lk" style="--c:#3DE0C8" href="https://runwayml.com" rel="noopener"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v2h2V6zm0 5v2h2v-2zm0 5v2h2v-2zm12-10v2h2V6zm0 5v2h2v-2zm0 5v2h2v-2zM10 8.5v7l5.5-3.5z" fill-rule="evenodd"/></svg></div><div><b>Runway</b><span>The AI video tool behind the new episodes</span></div><i class="ar">›</i></a>
+<style>
+.code{display:flex;align-items:center;gap:12px;margin:-4px 0 12px;padding:10px 12px 10px 18px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,transparent);border:1px dashed color-mix(in srgb,var(--c) 55%,transparent)}
+.code[hidden]{display:none}
+.code small{display:block;color:var(--dim);font:400 11px/1.2 'Share Tech Mono',monospace;letter-spacing:.14em}
+.code strong{display:block;margin-top:4px;color:#fff;font:400 20px/1.1 'Share Tech Mono',monospace;letter-spacing:.12em;user-select:all;-webkit-user-select:all}
+.code button{margin-left:auto;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 22%,transparent);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.code button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+<div class="code" id="rwcode" style="--c:#3DE0C8" data-code="" hidden><div><small>RUNWAY CODE · 25% OFF ANY PLAN</small><strong></strong></div><button type="button">Copy code</button></div>
 <a class="lk" style="--c:#39FF6A" href="https://higgsfield.ai?fpr=gzzstudios" rel="sponsored noopener"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h11a1 1 0 0 1 1 1v3.2l4-2.4v10.4l-4-2.4V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></div><div><b>Higgsfield AI</b><span>Make your own AI videos · affiliate</span></div><i class="ar">›</i></a>
 <a class="lk" style="--c:#E6E7EC" href="https://try.elevenlabs.io/n9s7pfmjzpq0" rel="sponsored noopener"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="3" height="18" rx="1"/><rect x="14" y="3" width="3" height="18" rx="1"/></svg></div><div><b>ElevenLabs</b><span>AI voices and sound for your videos · affiliate</span></div><i class="ar">›</i></a>
 <a class="lk" style="--c:#5B8CFF" href="https://invideo.sjv.io/NGjxbO" rel="sponsored noopener"><div class="ic"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm5 4.5v7l6-3.5z"/></svg></div><div><b>InVideo AI</b><span>AI video maker · affiliate</span></div><i class="ar">›</i></a>
@@ -119,6 +128,9 @@ h1{margin:18px 0 4px;font:400 34px/1.05 'Share Tech Mono',monospace;letter-spaci
 {
   const d=document.getElementById('dust');
   for(let i=0;i<26;i++){const s=document.createElement('i');s.className='dust';s.style.left=Math.random()*100+'%';s.style.animationDuration=(14+Math.random()*16)+'s';s.style.animationDelay=(-Math.random()*30)+'s';s.style.opacity=(.15+Math.random()*.45).toFixed(2);d.appendChild(s)}
+  const rc=document.getElementById('rwcode');
+  if(rc&&rc.dataset.code){const c=rc.dataset.code,rb=rc.querySelector('button');rc.querySelector('strong').textContent=c;rc.hidden=false;
+    rb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(c);rb.textContent='Copied ✓'}catch(e){rb.textContent='Hold the code to copy'}setTimeout(()=>rb.textContent='Copy code',2200)})}
   const b=document.getElementById('cp');
   b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied ✓'}catch(e){b.textContent='Copy from the address bar'}setTimeout(()=>b.textContent='Copy this page link',2200)});
 }
