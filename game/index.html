@@ -104,7 +104,7 @@ h1{margin:4vh 0 0;font-weight:400;font-size:clamp(40px,9vw,92px);letter-spacing:
 <div id="menu" class="screen menu">
   <h1>STICKROIDS</h1>
   <div class="sub">THE STILLNESS</div>
-  <div class="beta">PROTOTYPE · BETA</div>
+  <div class="beta">PROTOTYPE · BETA · V1.1</div>
   <p class="lore">THE VOID has frozen the city. Pick a Stickroid, keep YOU standing and fight through nine floors. Fill the meter, say VAI, turn your Persona on.</p>
   <div id="roster"></div>
   <div id="detail"></div>
@@ -176,12 +176,12 @@ const SFX={
 
 /* ---------- data ---------- */
 const HEROES=[
- {id:'ego',name:'EGO',col:'#a55cff',power:'SPOTLIGHT',line:'Hits harder the more enemies are watching him.',vai:'Tattoos light up. Throws three pairs of shades at once.',kind:'proj',cd:.68,dmg:14,range:330,speed:540},
- {id:'motivation',name:'MOTIVATION',col:'#ffc531',power:'IGNITION',line:'Keep moving and his punches keep speeding up.',vai:'Every punch sends a shockwave.',kind:'melee',cd:.3,dmg:9,range:74,arc:1.9},
- {id:'discipline',name:'DISCIPLINE',col:'#3b8cff',power:'TEMPO',line:'Every 4th shot lands as a triple-damage hit.',vai:'Time slows for every enemy. Tempo every 2nd shot.',kind:'proj',cd:.5,dmg:15,range:620,speed:780},
- {id:'pain',name:'PAIN',col:'#ff2e3b',power:'RETURN',line:'Damage he takes comes back harder. Lower HP, more damage.',vai:'Heals on every hit and burns whoever touches him.',kind:'melee',cd:.55,dmg:15,range:92,arc:2.8},
- {id:'hunger',name:'HUNGER',col:'#2fe07a',power:'THE TOLL',line:'Every Grit he collects adds damage. Enemies drop more Grit.',vai:'A storm of gold coins in every direction.',kind:'proj',cd:.42,dmg:10,range:520,speed:560},
- {id:'obsession',name:'OBSESSION',col:'#ff6a2a',power:'LOCK-ON',line:'Each hit on the same target hits harder than the last.',vai:'Blitz: a chain of strikes across the room.',kind:'melee',cd:.19,dmg:6,range:80,arc:1.1},
+ {id:'ego',name:'EGO',col:'#a55cff',power:'SPOTLIGHT',line:'Hits harder the more enemies are watching him.',vai:'Tattoos light up. Throws three pairs of shades at once.',kind:'proj',cd:.68,dmg:13.5,range:330,speed:540},
+ {id:'motivation',name:'MOTIVATION',col:'#ffc531',power:'IGNITION',line:'Keep moving and his punches keep speeding up.',vai:'Every punch sends a shockwave.',kind:'melee',cd:.3,dmg:10,range:90,arc:1.9},
+ {id:'discipline',name:'DISCIPLINE',col:'#3b8cff',power:'TEMPO',line:'Every 4th shot lands as a triple-damage hit.',vai:'Time slows for every enemy. Tempo every 2nd shot.',kind:'proj',cd:.5,dmg:13,range:620,speed:780},
+ {id:'pain',name:'PAIN',col:'#ff2e3b',power:'RETURN',line:'Damage he takes comes back harder. Lower HP, more damage.',vai:'Heals on every hit and burns whoever touches him.',kind:'melee',cd:.5,dmg:20,range:108,arc:2.8},
+ {id:'hunger',name:'HUNGER',col:'#2fe07a',power:'THE TOLL',line:'Every Grit he collects adds damage. Enemies drop more Grit.',vai:'A storm of gold coins in every direction.',kind:'proj',cd:.42,dmg:9.5,range:520,speed:560},
+ {id:'obsession',name:'OBSESSION',col:'#ff6a2a',power:'LOCK-ON',line:'Each hit on the same target hits harder than the last.',vai:'Blitz: a chain of strikes across the room.',kind:'melee',cd:.19,dmg:6,range:95,arc:1.1},
  {id:'apex',name:'APEX',col:'#e9e6f2',power:'ALL SIX',line:'Cycles through every Stickroid’s attack.',vai:'Six-colour burst in every direction.',kind:'apex',cd:.3,dmg:11,range:360}
 ];
 const SIX=HEROES.slice(0,6);
@@ -235,10 +235,10 @@ const UPS=[
  {id:'harmony',hero:'apex',n:'Six Become One',d:'+10% damage and +10% attack speed.',a:p=>{p.dmgM*=1.1;p.asM*=1.1},max:3}
 ];
 const PERMS=[
- {id:'hp',n:'Conditioning',d:'+10 max HP',max:5,c:l=>40+l*40},
- {id:'dmg',n:'Strength',d:'+6% damage',max:5,c:l=>50+l*50},
- {id:'vai',n:'Spark',d:'VAI fills 10% faster',max:5,c:l=>40+l*40},
- {id:'spd',n:'Speed',d:'+4% move speed',max:5,c:l=>40+l*35},
+ {id:'hp',n:'Conditioning',d:'+20 max HP and +10 will for YOU',max:5,c:l=>40+l*40},
+ {id:'dmg',n:'Strength',d:'+10% damage',max:5,c:l=>50+l*50},
+ {id:'vai',n:'Spark',d:'VAI fills 15% faster',max:5,c:l=>40+l*40},
+ {id:'spd',n:'Speed',d:'+6% move speed',max:5,c:l=>40+l*35},
  {id:'reroll',n:'Second Look',d:'+1 reroll per run',max:3,c:l=>120+l*120}
 ];
 
@@ -248,9 +248,9 @@ let floorN=1,act=0,quota=0,spawned=0,killed=0,spawnT=0,bossPending=0,boss=null,c
 let shake=0,flashA=0,flashC='#fff',still=0,stillT=0,T=0,bgC=null,cam={x:0,y:0},selId=save.sel;
 
 function newPlayer(h){
- const mx=100+save.perm.hp*10;
- return{hero:h,x:AW/2,y:AH*.7,f:1,ph:0,mv:0,hp:mx,max:mx,spd:215*(1+save.perm.spd*.04),dmgM:1+save.perm.dmg*.06,asM:1,area:1,echo:0,crit:.05,leech:0,
- vaiRate:1+save.perm.vai*.1,vaiDur:7,armor:1,magnet:85,dashCd:1.1,dashT:0,dashTime:0,dx:1,dy:0,inv:0,vai:0,vaiOn:0,extra:0,arcM:1,kb:150,atkT:0,atkAnim:0,atkAng:0,
+ const mx=100+save.perm.hp*20;
+ return{hero:h,x:AW/2,y:AH*.7,f:1,ph:0,mv:0,hp:mx,max:mx,spd:215*(1+save.perm.spd*.06),dmgM:1+save.perm.dmg*.1,asM:1,area:1,echo:0,crit:.05,leech:0,
+ vaiRate:1+save.perm.vai*.15,vaiDur:7,armor:1,magnet:85,dashCd:1.1,dashT:0,dashTime:0,dx:1,dy:0,inv:0,vai:0,vaiOn:0,extra:0,arcM:1,kb:150,atkT:0,atkAnim:0,atkAng:0,
  taken:{},rerolls:save.perm.reroll,ign:0,ignMax:.6,ignRate:.32,punches:0,beat:0,spotR:240,spotCap:.6,spotN:0,shots:0,tempo:4,pierce:1,stored:0,store:.4,nothing:false,
  toll:0,tollCap:.6,bounce:1,lockT:null,lockStacks:0,lockMax:15,tunnel:false,blitz:0,blitzT:0,blitzHit:null,stormT:0,apexI:0,slowT:0,echoQ:0,echoSpec:null}
 }
@@ -476,7 +476,7 @@ function banner(a,b){const el=$('#banner');el.innerHTML=a+(b?`<small>${b}</small
 
 /* ---------- run flow ---------- */
 function startRun(id){
- const h=H(id);p=newPlayer(h);you={x:AW/2-50,y:AH*.7+10,hp:100,max:100,inv:0,bolt:0,boltT:1,f:1,ph:0,mv:0,calm:0};
+ const h=H(id);p=newPlayer(h);if(h.kind==='melee'){p.max+=30;p.hp=p.max;p.armor=.85;p.spd*=1.1;p.dashCd=.8;p.leechPct=.02}you={x:AW/2-50,y:AH*.7+10,hp:115+save.perm.hp*10,max:115+save.perm.hp*10,inv:0,bolt:0,boltT:1,f:1,ph:0,mv:0,calm:0};
  document.documentElement.style.setProperty('--hc',h.col);
  runGrit=0;kills=0;$('#hname').textContent=h.name;startFloor(1);
  $('#touch').classList.toggle('hidden',!isTouch);
@@ -526,7 +526,7 @@ function endRun(win,why){
 /* ---------- spawning ---------- */
 function edgePoint(){for(let i=0;i<20;i++){const s=Math.random()*4|0,x=s===0?rnd(40,AW-40):s===1?AW-30:s===2?rnd(40,AW-40):30,y=s===0?TOP+10:s===1?rnd(TOP,AH-30):s===2?AH-25:rnd(TOP,AH-30);if(Math.hypot(x-p.x,y-p.y)>380)return[x,y]}return[30,AH-30]}
 function spawn(type,x,y){
- const B=ET[type],hm=B.boss?1:1+(floorN-1)*.24,dm=B.boss?1:1+(floorN-1)*.08;
+ const B=ET[type],hm=B.boss?1:1+(floorN-1)*.21,dm=B.boss?1:1+(floorN-1)*.08;
  const e={type,x,y,r:B.r,hp:B.hp*hm,max:B.hp*hm,spd:B.spd*rnd(.9,1.1),dmg:B.dmg*dm,col:B.col,boss:!!B.boss,t:rnd(0,2),ph:rnd(0,6),kx:0,ky:0,flash:0,hitCD:0,
   tgt:null,wantYou:type==='doubt'||Math.random()<.12,shootT:rnd(1,2.5),blinkT:rnd(1.5,3),healT:rnd(1,2.5),st:'chase',stT:0,rage:false,since:9,thornT:0};
  enemies.push(e);return e;
@@ -551,6 +551,7 @@ function hitEnemy(e,dmg,o={}){
  if(o.ang!==undefined&&e.type!=='raze'&&e.type!=='void'){const k=(o.kb??60)*(e.boss?.15:1);e.kx+=Math.cos(o.ang)*k;e.ky+=Math.sin(o.ang)*k}
  if(p.vaiOn<=0)p.vai=Math.min(100,p.vai+dmg*.11*p.vaiRate);
  if(p.hero.id==='pain'&&p.vaiOn>0)p.hp=Math.min(p.max,p.hp+dmg*.1);
+ if(p.leechPct)p.hp=Math.min(p.max,p.hp+dmg*p.leechPct);
  texts.push({x:e.x+rnd(-8,8),y:e.y-48*(e.boss?1.5:1),s:Math.round(dmg),c:crit?(o.col||p.hero.col):'#e9e5de',life:.6,crit});
  if(texts.length>60)texts.shift();
  SFX.hit();for(let i=0;i<(crit?6:3);i++)parts.push({x:e.x,y:e.y-22,vx:rnd(-120,120),vy:rnd(-140,40),life:.35,max:.35,c:o.col||p.hero.col,s:rnd(1.5,3)});
@@ -614,11 +615,11 @@ function tryVai(){
  if(p.hero.id==='obsession'){p.blitz=10;p.blitzT=.05;p.blitzHit=new Set()}
 }
 function tryDash(){if(state!=='play'||p.dashT>0||p.blitz>0)return;let mx=p.mvx||0,my=p.mvy||0;if(!mx&&!my)mx=p.f;const l=Math.hypot(mx,my);p.dx=mx/l;p.dy=my/l;p.dashTime=.16;p.dashT=p.dashCd;p.inv=Math.max(p.inv,.28);SFX.dash()}
-function hurtP(d){if(p.inv>0||p.blitz>0||clearing)return;d*=p.armor;p.hp-=d;p.inv=.6;shake=Math.max(shake,7);SFX.hurt();flashA=.2;flashC='#ff2030';
+function hurtP(d){if(p.inv>0||p.blitz>0||clearing)return;d*=p.armor;p.hp-=d;p.inv=p.hero.kind==='melee'?.85:.6;shake=Math.max(shake,7);SFX.hurt();flashA=.2;flashC='#ff2030';
  if(p.hero.id==='pain')p.stored+=d*p.store*3;
  texts.push({x:p.x,y:p.y-70,s:'-'+Math.round(d),c:'#ff6070',life:.7});
  if(p.hp<=0){p.hp=0;endRun(false,p.hero.name+' went down on floor '+floorN+'.')}}
-function hurtY(d){if(you.inv>0||clearing)return;you.hp-=d*p.armor;you.inv=.5;you.calm=0;SFX.hurt();texts.push({x:you.x,y:you.y-66,s:'-'+Math.round(d),c:'#cfe8ff',life:.7});
+function hurtY(d){if(you.inv>0||clearing)return;you.hp-=d*p.armor;you.inv=.6;you.calm=0;SFX.hurt();texts.push({x:you.x,y:you.y-66,s:'-'+Math.round(d),c:'#cfe8ff',life:.7});
  if(you.hp<=0){you.hp=0;endRun(false,'YOU gave up on floor '+floorN+'. Keep him standing.')}}
 
 /* ---------- input ---------- */
@@ -646,14 +647,14 @@ function update(dt){
  if(p.hero.id==='ego'){let c=0;for(const e of enemies)if(Math.hypot(e.x-p.x,e.y-p.y)<p.spotR)c++;p.spotN=c}
  if(p.hero.id==='motivation')p.ign=p.mv>.3?Math.min(p.ignMax,p.ign+dt*p.ignRate):Math.max(0,p.ign-dt*1.2);
  p.slowT=Math.max(0,p.slowT-dt);
- let sp=p.spd*(p.vaiOn>0?1.15:1)*(p.slowT>0?.62:1)*(still>0?.55:1);
+ let sp=p.spd*(p.vaiOn>0?1.15:1)*(p.slowT>0?.62:1)*(still>0?.62:1);
  if(p.blitz>0){
   p.blitzT-=dt;if(p.blitzT<=0){p.blitzT=.09;let t=nearest(p.x,p.y,700,p.blitzHit)||nearest(p.x,p.y,700);
    if(t){p.blitzHit.add(t);const a=rnd(0,TAU);ghosts.push({x:p.x,y:p.y,f:p.f,life:.3});p.x=clamp(t.x+Math.cos(a)*(t.r+16),30,AW-30);p.y=clamp(t.y+Math.sin(a)*(t.r+10),TOP+10,AH-20);p.f=t.x>=p.x?1:-1;p.atkAnim=.08;
     hitEnemy(t,26*mult()*(1+p.lockStacks*.05),{ang:Math.atan2(t.y-p.y,t.x-p.x),kb:80,col:p.hero.col});burst(t.x,t.y-24,'#ffd0a0',6);shake=Math.max(shake,4);p.blitz--}else p.blitz=0}
  }else if(p.dashTime>0){p.dashTime-=dt;p.x+=p.dx*720*dt;p.y+=p.dy*720*dt;if(Math.random()<.6)ghosts.push({x:p.x,y:p.y,f:p.f,life:.25})}
  else{p.x+=mx*sp*dt;p.y+=my*sp*dt}
- if(boss&&boss.type==='void'&&!boss.dead){const dx=boss.x-p.x,dy=boss.y-p.y,d=Math.hypot(dx,dy)||1,pull=(boss.hp<boss.max*.5?95:55);p.x+=dx/d*pull*dt;p.y+=dy/d*pull*dt}
+ if(boss&&boss.type==='void'&&!boss.dead){const dx=boss.x-p.x,dy=boss.y-p.y,d=Math.hypot(dx,dy)||1,pull=(boss.hp<boss.max*.5?85:50);p.x+=dx/d*pull*dt;p.y+=dy/d*pull*dt}
  p.x=clamp(p.x,30,AW-30);p.y=clamp(p.y,TOP+12,AH-20);
  if(mx&&p.atkAnim<=0)p.f=mx>0?1:-1;
  p.ph+=dt*11*p.mv;p.inv-=dt;p.dashT-=dt;p.atkAnim-=dt;
@@ -664,8 +665,13 @@ function update(dt){
  if(state!=='play')return;
  if(!clearing)heroAttack(dt);
  // YOU
- const tx=p.x-p.f*58,ty=p.y+12,ydx=tx-you.x,ydy=ty-you.y,yd=Math.hypot(ydx,ydy);
- if(yd>8){const s=Math.min(230,yd*3.2);you.x+=ydx/yd*s*dt;you.y+=ydy/yd*s*dt;you.mv=Math.min(1,yd/40);you.f=ydx>0?1:-1}else you.mv=0;
+ let thr=null,td=1e9;for(const e of enemies){const d=Math.hypot(e.x-p.x,e.y-p.y)-e.r;if(d<td){td=d;thr=e}}
+ let ax=-p.f,ay=.25;if(thr&&td<340){const dx=p.x-thr.x,dy=p.y-thr.y,l=Math.hypot(dx,dy)||1;ax=dx/l;ay=dy/l}
+ const back=p.hero.kind==='melee'?140:75;let tx=p.x+ax*back,ty=p.y+ay*back;
+ for(const e of enemies){const dx=you.x-e.x,dy=you.y-e.y,d=Math.hypot(dx,dy);if(d>0&&d<e.r+80){tx+=dx/d*110;ty+=dy/d*110}}
+ for(const q of eproj){const dx=you.x-q.x,dy=you.y-q.y,d=Math.hypot(dx,dy);if(d>0&&d<70){const s2=Math.hypot(q.vx,q.vy)||1;const sd=(dx*-q.vy+dy*q.vx)>=0?1:-1;tx+=-q.vy/s2*sd*80;ty+=q.vx/s2*sd*80}}
+ tx=clamp(tx,40,AW-40);ty=clamp(ty,TOP+20,AH-25);const ydx=tx-you.x,ydy=ty-you.y,yd=Math.hypot(ydx,ydy);
+ if(yd>8){const s=Math.min(310,yd*3.8);you.x+=ydx/yd*s*dt;you.y+=ydy/yd*s*dt;you.mv=Math.min(1,yd/40);you.f=ydx>0?1:-1}else you.mv=0;
  you.ph+=dt*10*you.mv;you.inv-=dt;you.calm+=dt;if(you.calm>3)you.hp=Math.min(you.max,you.hp+4*dt);
  const nE=nearest(you.x,you.y,500);if(nE&&you.mv<.2)you.f=nE.x>you.x?1:-1;
  if(you.bolt){you.boltT-=dt;if(you.boltT<=0){you.boltT=1.4/(1+.35*(you.bolt-1));const t=nearest(you.x,you.y,480);if(t){const a=Math.atan2(t.y-you.y,t.x-you.x);projs.push({x:you.x,y:you.y,vx:Math.cos(a)*620,vy:Math.sin(a)*620,r:5,life:1,hit:new Set(),pierce:0,bounce:0,dmg:7*you.bolt*p.dmgM,col:'#ffffff',kind:'you'})}}}
@@ -700,16 +706,16 @@ function update(dt){
    break}
   case'butcher':{
    e.stT-=edt;
-   if(e.st==='chase'){if(e.stT<=0){if(Math.hypot(p.x-e.x,p.y-e.y)<200){e.st='slam';e.stT=.85;hazards.push({x:e.x,y:e.y,r:170,t:.85,max:.85,dmg:26,c:'#e0283c'})}else if(!e.thrown){e.st='throw';e.stT=.4}else e.stT=.5}}
+   if(e.st==='chase'){if(e.stT<=0){if(Math.hypot(p.x-e.x,p.y-e.y)<200){e.st='slam';e.stT=.95;hazards.push({x:e.x,y:e.y,r:170,t:.95,max:.95,dmg:26,c:'#e0283c'})}else if(!e.thrown){e.st='throw';e.stT=.4}else e.stT=.5}}
    else if(e.st==='slam'){moving=false;if(e.stT<=0){e.st='chase';e.stT=2.4;SFX.slam();shake=12;ring(e.x,e.y,0,0,'#e0283c')}}
-   else if(e.st==='throw'){moving=false;if(e.stT<=0){const a=Math.atan2(p.y-e.y,p.x-e.x);e.thrown=true;eproj.push({x:e.x,y:e.y,vx:Math.cos(a)*420,vy:Math.sin(a)*420,r:14,dmg:20,life:4,c:'#c9ced4',k:'cleaver',home:e,out:.75});e.st='chase';e.stT=2.6}}
+   else if(e.st==='throw'){moving=false;if(e.stT<=0){const a=Math.atan2(p.y-e.y,p.x-e.x);e.thrown=true;eproj.push({x:e.x,y:e.y,vx:Math.cos(a)*420,vy:Math.sin(a)*420,r:14,dmg:18,life:4,c:'#c9ced4',k:'cleaver',home:e,out:.75});e.st='chase';e.stT=2.6}}
    if(e.hp<e.max*.5)spd=e.spd*1.3;break}
   case'void':{
    const cx2=AW/2,cy2=(AH+TOP)/2;dx=cx2-e.x;dy=cy2-e.y;d=Math.hypot(dx,dy)||1;spd=d>30?e.spd:0;
    e.stT-=edt;e.shootT-=edt;const ph2=e.hp<e.max*.5;
-   if(e.shootT<=0){e.shootT=ph2?1.6:2.3;const n=ph2?18:14,o=rnd(0,1);for(let i=0;i<n;i++){const a=o+i*TAU/n;eproj.push({x:e.x,y:e.y-40,vx:Math.cos(a)*165,vy:Math.sin(a)*165,r:8,dmg:e.dmg*.7,life:6,c:'#0b0b0e',k:'void'})}}
+   if(e.shootT<=0){e.shootT=ph2?1.6:2.3;const n=ph2?18:14,o=rnd(0,1);for(let i=0;i<n;i++){const a=o+i*TAU/n;eproj.push({x:e.x+Math.cos(a)*48,y:e.y-40+Math.sin(a)*48,vx:Math.cos(a)*165,vy:Math.sin(a)*165,r:8,dmg:e.dmg*.7,life:6,c:'#0b0b0e',k:'void'})}}
    if(e.stT<=0){e.stT=ph2?5:7;e.spiral=2.4}
-   if(e.spiral>0){e.spiral-=edt;e.spT=(e.spT||0)-edt;if(e.spT<=0){e.spT=.11;const a=e.t*4.2;for(let k=0;k<(ph2?3:2);k++){const b=a+k*TAU/(ph2?3:2);eproj.push({x:e.x,y:e.y-40,vx:Math.cos(b)*200,vy:Math.sin(b)*200,r:7,dmg:e.dmg*.6,life:5,c:'#0b0b0e',k:'void'})}}}
+   if(e.spiral>0){e.spiral-=edt;e.spT=(e.spT||0)-edt;if(e.spT<=0){e.spT=.12;const a=e.t*4.2;for(let k=0;k<(ph2?3:2);k++){const b=a+k*TAU/(ph2?3:2);eproj.push({x:e.x,y:e.y-40,vx:Math.cos(b)*200,vy:Math.sin(b)*200,r:7,dmg:e.dmg*.6,life:5,c:'#0b0b0e',k:'void'})}}}
    if(Math.random()<.4){const a=rnd(0,TAU),r=rnd(90,160);parts.push({x:e.x+Math.cos(a)*r,y:e.y-40+Math.sin(a)*r*.5,vx:-Math.cos(a)*r*1.6,vy:-Math.sin(a)*r*.8,life:.6,max:.6,c:'#b8b8c8',s:1.4})}
    break}
   }
