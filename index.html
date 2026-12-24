@@ -80,6 +80,42 @@ h1{margin:18px 0 4px;font:400 34px/1.05 'Share Tech Mono',monospace;letter-spaci
 </header>
 
 <style>
+.beta-card{--c:#B05CFF;position:relative;margin:22px 0 26px;border-radius:24px;overflow:hidden;background:#0c0a14;border:2px solid var(--c);box-shadow:0 0 46px -10px var(--c);animation:bcg 3.2s ease-in-out infinite}
+@keyframes bcg{50%{box-shadow:0 0 70px -6px var(--c)}}
+.beta-card img{display:block;width:100%;height:auto}
+.beta-card .bd{padding:18px 18px 20px;text-align:center}
+.beta-card .live{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:7px 13px;border-radius:999px;background:#E0283C;color:#fff;font:400 13px/1 'Share Tech Mono',monospace;letter-spacing:.16em}
+.beta-card .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:bcd 1.2s steps(2,jump-none) infinite}
+@keyframes bcd{to{opacity:.25}}
+.beta-card h2{margin:0;font:400 clamp(27px,8.2vw,38px)/1.12 'Share Tech Mono',monospace;letter-spacing:.03em;text-wrap:balance}
+.beta-card p{margin:10px auto 0;color:#c9cdd6;max-width:40ch}
+.beta-card p b{color:#fff}
+.beta-card ol{list-style:none;counter-reset:n;margin:16px 0 0;padding:0;text-align:left;display:grid;gap:9px}
+.beta-card li{counter-increment:n;display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.055)}
+.beta-card li::before{content:counter(n);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:400 14px/1 'Share Tech Mono',monospace}
+.beta-card .go{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.beta-card .go a{display:grid;place-items:center;min-height:54px;padding:8px 10px;border-radius:15px;font-weight:700;text-decoration:none;text-align:center;line-height:1.2;color:#0b0a10;background:#fff;transition:transform .15s}
+.beta-card .go a:hover,.beta-card .go a:focus-visible{transform:translateY(-2px)}
+.beta-card .go a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.beta-card .go a.pl{grid-column:1/-1;color:#fff;background:rgba(176,92,255,.24);box-shadow:inset 0 0 0 1px var(--c)}
+.beta-card small{display:block;margin-top:12px;color:#a4aab6;font-size:13px}
+</style>
+<section class="beta-card" aria-labelledby="betat">
+  <a href="/game/" aria-label="Play Stickroids: The Stillness in your browser"><img src="/game/beta.webp" width="1024" height="500" alt="Stickroids: The Stillness, the six Stickroids with their Personas on"></a>
+  <div class="bd">
+    <div class="live">BETA TEST ONGOING</div>
+    <h2 id="betat">I need Android testers</h2>
+    <p>My game is coming to Google Play. Help me test it for <b>14 days straight</b>. It is free, with no ads.</p>
+    <ol>
+      <li><span>Message me the Gmail you use on your Android phone.</span></li>
+      <li><span>I will send you the test link when your spot is ready.</span></li>
+      <li><span>Keep the game installed for 14 days straight, play it, and tell me what you think.</span></li>
+    </ol>
+    <div class="go"><a href="https://m.me/stickroids">Message on Facebook</a><a href="https://ig.me/m/stickroids">Message on Instagram</a><a class="pl" href="/game/">Play free in your browser</a></div>
+    <small>Please send your email in a private message, not in the comments.</small>
+  </div>
+</section>
+<style>
 .wps{margin:24px 0 0}
 .wph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 12px}
 .wph h2{margin:0;font:400 19px/1.2 'Share Tech Mono',monospace;letter-spacing:.08em;text-shadow:0 0 18px rgba(236,238,243,.45)}
@@ -150,7 +186,6 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 .lk.game{border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 30px -12px var(--c)}
 .sec{margin:28px 6px 6px;color:var(--dim);font:400 12px/1 'Share Tech Mono',monospace;letter-spacing:.2em}
 </style>
-<a class="lk game" style="--c:#B05CFF" href="/game/"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 4a2.5 2.5 0 0 1-4.3 1.2L14.5 16h-5l-2.3 2.2a2.5 2.5 0 0 1-4.3-1.2l-.8-4A5 5 0 0 1 7 7zm1 3v1.5H6.5v1H8V14h1v-1.5h1.5v-1H9V10zm7.5.2a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zm2 2a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z"/></svg></div><div><b>Play the Stickroids game <em class="beta">PROTOTYPE · BETA</em></b><span>The Stillness · free in your browser</span></div><i class="ar">›</i></a>
 <a class="lk" style="--c:#FF8A1F" href="https://youtu.be/q1jPLZKMk6c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 4v10.2a3.5 3.5 0 1 0 2 3.15V8h6V4z"/></svg></div><div><b>Listen: VAI, Vol. 1</b><span>The full Stickroids album · 11 tracks on YouTube</span></div><i class="ar">›</i></a>
 <a class="lk" style="--c:#E0283C" href="https://www.youtube.com/@stickroids"><div class="ic"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12a31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg></div><div><b>Subscribe on YouTube</b><span>Shorts and the long series</span></div><i class="ar">›</i></a>
 <a class="lk" style="--c:#B05CFF" href="https://www.tiktok.com/@stickroids"><div class="ic"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.5a3 3 0 1 1-3-3c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.5 6.4V8.6a7.9 7.9 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7z"/></svg></div><div><b>Follow on TikTok</b><span>@stickroids</span></div><i class="ar">›</i></a>
