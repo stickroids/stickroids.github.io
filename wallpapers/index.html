@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stickroids · Free 4K wallpapers</title>
+<meta name="description" content="Six free Stickroids phone wallpapers in 4K. Swipe, pick yours, download.">
+<meta property="og:title" content="Stickroids · Free 4K wallpapers">
+<meta property="og:description" content="Six phone wallpapers. Swipe, pick yours, download.">
+<meta property="og:image" content="https://stickroids.github.io/wallpapers/share.jpg">
+<meta property="og:url" content="https://stickroids.github.io/wallpapers/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06070a;--ink:#eceef3;--dim:#9aa1ad;--line:rgba(255,255,255,.1);--c:#E0283C;--w:min(58vw,300px,calc((100svh - 340px)*.5625))}
+@property --c{syntax:'<color>';inherits:true;initial-value:#E0283C}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{transition:--c .6s}
+a{color:inherit}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70vmax 55vmax at 50% 34%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)}
+main{position:relative;z-index:1;padding:18px 0 48px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:0 18px;max-width:1100px;margin:0 auto}
+.top a{font:400 14px/1 'Share Tech Mono',monospace;letter-spacing:.14em;text-decoration:none;padding:14px 0;color:#cfd3db}
+.top a:hover,.top a:focus-visible{color:#fff;outline:none;text-decoration:underline;text-underline-offset:5px}
+h1{margin:8px 18px 0;text-align:center;font:400 clamp(24px,7vw,38px)/1.1 'Share Tech Mono',monospace;letter-spacing:.1em;text-shadow:0 0 22px rgba(236,238,243,.4);text-wrap:balance}
+.sub{margin:6px 18px 0;text-align:center;color:#c4c8d1;font-size:15px}
+.stage{position:relative;height:calc(var(--w)*16/9 + 44px);margin:14px 0 0;perspective:1200px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.card{position:absolute;left:50%;top:18px;width:var(--w);aspect-ratio:9/16;margin-left:calc(var(--w)/-2);border-radius:26px;overflow:hidden;background:#11131a;border:1px solid rgba(255,255,255,.16);will-change:transform,opacity;box-shadow:0 26px 60px -18px rgba(0,0,0,.9)}
+.card.on{border-color:var(--k);box-shadow:0 0 60px -10px var(--k),0 26px 60px -18px rgba(0,0,0,.9)}
+.card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.name{margin:12px 18px 0;text-align:center;font:400 28px/1.1 'Share Tech Mono',monospace;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:#fff;text-shadow:0 0 24px var(--c)}
+.dl{display:flex;align-items:center;justify-content:center;gap:10px;width:min(calc(100% - 36px),380px);min-height:58px;margin:14px auto 0;border-radius:18px;background:var(--c);color:#08090c;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 0 40px -8px var(--c)}
+.dl.lt{color:#fff}
+.dl:hover{filter:brightness(1.08)}
+.dl:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.dl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tip{margin:12px auto 0;max-width:380px;padding:0 18px;text-align:center;color:#b4bac5;font-size:14px}
+h2{margin:44px 18px 14px;text-align:center;font:400 18px/1.2 'Share Tech Mono',monospace;letter-spacing:.16em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:1060px;margin:0 auto;padding:0 18px}
+.g{display:block;text-decoration:none;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.045);transition:transform .15s,border-color .15s}
+.g:hover,.g:focus-visible{transform:translateY(-3px);border-color:var(--k);outline:none}
+.g img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.g span{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 13px;font-weight:600;font-size:15px}
+.g i{font:400 13px/1 'Share Tech Mono',monospace;color:var(--k)}
+.foot{margin:34px 18px 0;text-align:center;color:#8b919d;font-size:13px}
+@media (prefers-reduced-motion:reduce){body,.g{transition:none}}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<main>
+  <div class="top"><a href="/">‹ STICKROIDS</a><a href="https://www.instagram.com/stickroids">@stickroids</a></div>
+  <h1>FREE 4K WALLPAPERS</h1>
+  <p class="sub">Swipe, pick yours, download.</p>
+  <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Stickroids wallpapers. Use the left and right arrow keys."></div>
+  <div class="name" id="name" aria-live="polite">Pain</div>
+  <a class="dl" id="dl" href="Stickroids-Pain-4K.jpg" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 20h14"/></svg><span id="dlt">Download Pain in HD</span></a>
+  <p class="tip" id="tip">Nothing happened? Open the picture, press and hold it, then tap Save.</p>
+  <h2>ALL SIX</h2>
+  <div class="grid" id="grid"></div>
+  <p class="foot">Free for your own phone. 2160 × 3840. Made by GZZ Studios.</p>
+</main>
+<script>
+const H=[['Pain','#E0283C'],['Discipline','#3E8BFF'],['Ego','#B05CFF'],['Motivation','#FFC83D'],['Obsession','#FF8A1F'],['Hunger','#2BE07A']],N=H.length;
+const $=i=>document.getElementById(i),stage=$('stage'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const file=n=>`Stickroids-${n}-4K.jpg`;
+const cards=H.map(([n,k],i)=>{const d=document.createElement('div');d.className='card';d.style.setProperty('--k',k);d.innerHTML=`<img src="${n.toLowerCase()}.webp" alt="${n} wallpaper" width="720" height="1280" ${i>1&&i<N-1?'loading="lazy"':''}>`;stage.appendChild(d);return d});
+$('grid').innerHTML=H.map(([n,k])=>`<a class="g" style="--k:${k}" href="${file(n)}" download><img src="${n.toLowerCase()}-s.webp" alt="${n} wallpaper" width="324" height="576" loading="lazy"><span>${n}<i>HD ↓</i></span></a>`).join('');
+const start=H.findIndex(h=>h[0].toLowerCase()===location.hash.slice(1).toLowerCase());
+let pos=Math.max(0,start),target=pos,cur=-1,hold=start>=0?6000:2600,last=performance.now(),drag=null;
+const mod=(a,b)=>((a%b)+b)%b,wrap=d=>mod(d+N/2,N)-N/2;
+function show(i){if(i===cur)return;cur=i;const [n,k]=H[i];document.body.style.setProperty('--c',k);$('name').textContent=n;$('dl').href=file(n);$('dlt').textContent=`Download ${n} in HD`;$('dl').classList.toggle('lt',n==='Pain');cards.forEach((c,j)=>c.classList.toggle('on',j===i))}
+function draw(){const w=cards[0].offsetWidth;cards.forEach((c,i)=>{const d=wrap(i-pos),a=Math.abs(d);c.style.transform=`translate3d(${(Math.sign(d)*Math.min(a,1)*.74+Math.sign(d)*Math.max(0,a-1)*.5)*w}px,0,${-a*120}px) rotateY(${Math.max(-1,Math.min(1,-d))*32}deg)`;c.style.opacity=a>2.4?Math.max(0,1-(a-2.4)*2.5):1;c.style.zIndex=100-Math.round(a*10);c.style.filter=`brightness(${1-Math.min(a,2)*.28})`});show(mod(Math.round(pos),N))}
+function tick(t){const dt=Math.min(50,t-last);last=t;if(!drag){if(!still&&document.visibilityState==='visible'){hold-=dt;if(hold<=0){target=Math.round(target)+1;hold=2600}}pos+=(target-pos)*(1-Math.exp(-dt/(still?1:190)))}draw();requestAnimationFrame(tick)}
+const go=n=>{target=Math.round(target)+n;hold=6000};
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,p:pos,moved:0};stage.classList.add('drag');stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(d));pos=drag.p-d/(cards[0].offsetWidth*.74)});
+const end=e=>{if(!drag)return;const g=drag;drag=null;stage.classList.remove('drag');hold=6000;
+  if(g.moved<8){const r=stage.getBoundingClientRect(),o=e.clientX-r.left-r.width/2,h=cards[0].offsetWidth/2;target=Math.round(pos)+(o>h?1:o<-h?-1:0);if(Math.abs(o)<=h&&e.type==='pointerup')open(file(H[mod(Math.round(pos),N)][0]),'_blank')}
+  else{const s=pos-g.p;target=Math.abs(s)>.18&&Math.abs(s)<.5?Math.round(g.p)+Math.sign(s):Math.round(pos)}};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else return;e.preventDefault()});
+$('dl').addEventListener('click',()=>hold=20000);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
