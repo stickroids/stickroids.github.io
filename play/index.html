@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Stickroids: The Stillness · Open for 30 minutes</title>
+<meta name="description" content="Play the full game in your browser. Open for 30 minutes only.">
+<meta property="og:title" content="Stickroids: The Stillness · Open for 30 minutes">
+<meta property="og:description" content="Play the full game in your browser, free. When the time is up, it closes.">
+<meta property="og:image" content="https://stickroids.github.io/play/cover.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet"><style>:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#06070a}body{background:radial-gradient(90% 60% at 50% 0,#1a1030,#06070a 70%);color:#eceef3;font:16px/1.5 system-ui,sans-serif}main{max-width:440px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:28px 20px;display:grid;align-content:center;text-align:center;gap:14px}section{display:grid;gap:14px}h1{margin:0;font:400 clamp(28px,8vw,40px)/1.12 "Share Tech Mono",ui-monospace,monospace;letter-spacing:.03em}p{margin:0;color:#c9cdd6}img{width:100%;border-radius:18px;display:block}.t{font:400 46px/1 "Share Tech Mono",ui-monospace,monospace;color:#fff}a{display:grid;place-items:center;min-height:54px;border-radius:15px;font-weight:700;text-decoration:none;color:#0b0a10;background:#fff}a:focus-visible{outline:3px solid #B05CFF;outline-offset:3px}[hidden]{display:none!important}</style></head>
+<body><main><img src="cover.jpg" alt="Stickroids: The Stillness">
+<section id="soon" hidden><h1>OPENS SOON</h1><p>The full game opens here for 30 minutes only. Keep this page open.</p><div class="t" id="cd"></div></section>
+<section id="open" hidden><h1>OPEN NOW</h1><p>Loading the game.</p></section>
+<section id="over" hidden><h1>TIME IS UP</h1><p>The public game was open for 30 minutes. Thank you for playing.</p><p>Want to keep playing? It is free on Android. Send me your Gmail on Instagram and I will add you to the test.</p><a href="https://ig.me/m/stickroids">MESSAGE @STICKROIDS</a></section>
+</main><script>
+(function(){
+var W={s:0,e:0},off=0,DM='https://ig.me/m/stickroids';
+function load(){try{var x=new XMLHttpRequest();x.open('GET','w.json?'+Date.now()+Math.random(),false);x.send();if(x.status===200){W=JSON.parse(x.responseText);var d=Date.parse(x.getResponseHeader('Date'));if(d)off=d-Date.now();return true}W={s:1,e:1}}catch(_){}return false}
+load();
+var now=function(){return Date.now()+off},st=function(){var n=now();return !W.e||n<W.s?'soon':n<W.e?'open':'over'};
+function mm(ms){var s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')}
+
+function show(){var k=st();['soon','open','over'].forEach(function(i){document.getElementById(i).hidden=i!==k});document.getElementById('cd').textContent=k==='soon'&&W.s?mm(W.s-now()):'';if(k==='open')location.replace('game.html')}
+show();setInterval(show,500);setInterval(function(){if(!document.hidden&&st()==='soon')load()},15000)})();
+</script></body></html>
