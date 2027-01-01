@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stickroids · Free 4K wallpapers</title>
-<meta name="description" content="Free Stickroids phone wallpapers in 4K, now with six new ones of Discipline. Swipe, pick yours, download.">
+<meta name="description" content="Free Stickroids phone wallpapers in 4K, with new ones of Motivation and Discipline. Swipe, pick yours, download.">
 <meta property="og:title" content="Stickroids · Free 4K wallpapers">
-<meta property="og:description" content="Free 4K phone wallpapers. Six new ones of Discipline. Swipe, pick yours, download.">
+<meta property="og:description" content="Free 4K phone wallpapers. New ones of Motivation and Discipline. Swipe, pick yours, download.">
 <meta property="og:image" content="https://stickroids.github.io/wallpapers/share.jpg">
 <meta property="og:url" content="https://stickroids.github.io/wallpapers/">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,25 +54,25 @@ h2{margin:44px 18px 14px;text-align:center;font:400 18px/1.2 'Share Tech Mono',m
 <main>
   <div class="top"><a href="/">‹ STICKROIDS</a><a href="https://www.instagram.com/stickroids">@stickroids</a></div>
   <h1>FREE 4K WALLPAPERS</h1>
-  <p class="sub">Six new ones of Discipline. Swipe, pick yours, download.</p>
+  <p class="sub">New: Motivation and Discipline.<br>Swipe, pick yours, download.</p>
   <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Stickroids wallpapers. Use the left and right arrow keys."></div>
-  <div class="name" id="name" aria-live="polite">Discipline 02</div>
-  <a class="dl" id="dl" href="Stickroids-Discipline-02-4K.jpg" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 20h14"/></svg><span id="dlt">Download Discipline 02 in 4K</span></a>
+  <div class="name" id="name" aria-live="polite">Motivation 02</div>
+  <a class="dl" id="dl" href="Stickroids-Motivation-02-4K.jpg" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 20h14"/></svg><span id="dlt">Download Motivation 02 in 4K</span></a>
   <p class="tip" id="tip">Nothing happened? Open the picture, press and hold it, then tap Save.</p>
-  <h2>NEW: DISCIPLINE</h2>
-  <div class="grid" id="gridn"></div>
+  <div id="sets"></div>
   <h2>ALL SIX HEROES</h2>
   <div class="grid" id="grid"></div>
   <p class="foot">Free for your own phone. 2160 × 3840. Made by GZZ Studios.</p>
 </main>
 <script>
-const NEW=['02','03','04','05','06','07'].map(n=>['Discipline '+n,'#3E8BFF']);
+/* newest set first: name, colour, last number (numbers start at 02) */
+const SETS=[['Motivation','#FFC83D',6],['Discipline','#3E8BFF',7]].map(([n,k,m])=>Array.from({length:m-1},(_,i)=>[n+' 0'+(i+2),k])),NEW=SETS.flat();
 const H=[...NEW,['Pain','#E0283C'],['Discipline','#3E8BFF'],['Ego','#B05CFF'],['Motivation','#FFC83D'],['Obsession','#FF8A1F'],['Hunger','#2BE07A']],N=H.length;
 const $=i=>document.getElementById(i),stage=$('stage'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const slug=n=>n.replace(' ','-'),file=n=>`Stickroids-${slug(n)}-4K.jpg`,pic=n=>slug(n).toLowerCase();
 const cards=H.map(([n,k],i)=>{const d=document.createElement('div');d.className='card';d.style.setProperty('--k',k);d.innerHTML=`<img src="${pic(n)}.webp" alt="${n} wallpaper" width="720" height="1280" ${i>1&&i<N-1?'loading="lazy"':''}>`;stage.appendChild(d);return d});
 const tiles=l=>l.map(([n,k])=>`<a class="g" style="--k:${k}" href="${file(n)}" download><img src="${pic(n)}-s.webp" alt="${n} wallpaper" width="324" height="576" loading="lazy"><span>${n}<i>4K ↓</i></span></a>`).join('');
-$('gridn').innerHTML=tiles(NEW);$('grid').innerHTML=tiles(H.slice(NEW.length));
+$('sets').innerHTML=SETS.map(l=>`<h2>NEW: ${l[0][0].slice(0,-3).toUpperCase()}</h2><div class="grid">${tiles(l)}</div>`).join('');$('grid').innerHTML=tiles(H.slice(NEW.length));
 const start=H.findIndex(h=>pic(h[0])===location.hash.slice(1).toLowerCase());
 let pos=Math.max(0,start),target=pos,cur=-1,hold=start>=0?6000:2600,last=performance.now(),drag=null;
 const mod=(a,b)=>((a%b)+b)%b,wrap=d=>mod(d+N/2,N)-N/2;
