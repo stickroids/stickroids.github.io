@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stickroids · Free 4K wallpapers</title>
-<meta name="description" content="Six free Stickroids phone wallpapers in 4K. Swipe, pick yours, download.">
+<meta name="description" content="Free Stickroids phone wallpapers in 4K, now with six new ones of Discipline. Swipe, pick yours, download.">
 <meta property="og:title" content="Stickroids · Free 4K wallpapers">
-<meta property="og:description" content="Six phone wallpapers. Swipe, pick yours, download.">
+<meta property="og:description" content="Free 4K phone wallpapers. Six new ones of Discipline. Swipe, pick yours, download.">
 <meta property="og:image" content="https://stickroids.github.io/wallpapers/share.jpg">
 <meta property="og:url" content="https://stickroids.github.io/wallpapers/">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,7 @@ h1{margin:8px 18px 0;text-align:center;font:400 clamp(24px,7vw,38px)/1.1 'Share 
 .dl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .tip{margin:12px auto 0;max-width:380px;padding:0 18px;text-align:center;color:#b4bac5;font-size:14px}
 h2{margin:44px 18px 14px;text-align:center;font:400 18px/1.2 'Share Tech Mono',monospace;letter-spacing:.16em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:1060px;margin:0 auto;padding:0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;max-width:1060px;margin:0 auto;padding:0 18px}
 .g{display:block;text-decoration:none;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.045);transition:transform .15s,border-color .15s}
 .g:hover,.g:focus-visible{transform:translateY(-3px);border-color:var(--k);outline:none}
 .g img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
@@ -54,25 +54,29 @@ h2{margin:44px 18px 14px;text-align:center;font:400 18px/1.2 'Share Tech Mono',m
 <main>
   <div class="top"><a href="/">‹ STICKROIDS</a><a href="https://www.instagram.com/stickroids">@stickroids</a></div>
   <h1>FREE 4K WALLPAPERS</h1>
-  <p class="sub">Swipe, pick yours, download.</p>
+  <p class="sub">Six new ones of Discipline. Swipe, pick yours, download.</p>
   <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Stickroids wallpapers. Use the left and right arrow keys."></div>
-  <div class="name" id="name" aria-live="polite">Pain</div>
-  <a class="dl" id="dl" href="Stickroids-Pain-4K.jpg" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 20h14"/></svg><span id="dlt">Download Pain in HD</span></a>
+  <div class="name" id="name" aria-live="polite">Discipline 02</div>
+  <a class="dl" id="dl" href="Stickroids-Discipline-02-4K.jpg" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 20h14"/></svg><span id="dlt">Download Discipline 02 in 4K</span></a>
   <p class="tip" id="tip">Nothing happened? Open the picture, press and hold it, then tap Save.</p>
-  <h2>ALL SIX</h2>
+  <h2>NEW: DISCIPLINE</h2>
+  <div class="grid" id="gridn"></div>
+  <h2>ALL SIX HEROES</h2>
   <div class="grid" id="grid"></div>
   <p class="foot">Free for your own phone. 2160 × 3840. Made by GZZ Studios.</p>
 </main>
 <script>
-const H=[['Pain','#E0283C'],['Discipline','#3E8BFF'],['Ego','#B05CFF'],['Motivation','#FFC83D'],['Obsession','#FF8A1F'],['Hunger','#2BE07A']],N=H.length;
+const NEW=['02','03','04','05','06','07'].map(n=>['Discipline '+n,'#3E8BFF']);
+const H=[...NEW,['Pain','#E0283C'],['Discipline','#3E8BFF'],['Ego','#B05CFF'],['Motivation','#FFC83D'],['Obsession','#FF8A1F'],['Hunger','#2BE07A']],N=H.length;
 const $=i=>document.getElementById(i),stage=$('stage'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const file=n=>`Stickroids-${n}-4K.jpg`;
-const cards=H.map(([n,k],i)=>{const d=document.createElement('div');d.className='card';d.style.setProperty('--k',k);d.innerHTML=`<img src="${n.toLowerCase()}.webp" alt="${n} wallpaper" width="720" height="1280" ${i>1&&i<N-1?'loading="lazy"':''}>`;stage.appendChild(d);return d});
-$('grid').innerHTML=H.map(([n,k])=>`<a class="g" style="--k:${k}" href="${file(n)}" download><img src="${n.toLowerCase()}-s.webp" alt="${n} wallpaper" width="324" height="576" loading="lazy"><span>${n}<i>HD ↓</i></span></a>`).join('');
-const start=H.findIndex(h=>h[0].toLowerCase()===location.hash.slice(1).toLowerCase());
+const slug=n=>n.replace(' ','-'),file=n=>`Stickroids-${slug(n)}-4K.jpg`,pic=n=>slug(n).toLowerCase();
+const cards=H.map(([n,k],i)=>{const d=document.createElement('div');d.className='card';d.style.setProperty('--k',k);d.innerHTML=`<img src="${pic(n)}.webp" alt="${n} wallpaper" width="720" height="1280" ${i>1&&i<N-1?'loading="lazy"':''}>`;stage.appendChild(d);return d});
+const tiles=l=>l.map(([n,k])=>`<a class="g" style="--k:${k}" href="${file(n)}" download><img src="${pic(n)}-s.webp" alt="${n} wallpaper" width="324" height="576" loading="lazy"><span>${n}<i>4K ↓</i></span></a>`).join('');
+$('gridn').innerHTML=tiles(NEW);$('grid').innerHTML=tiles(H.slice(NEW.length));
+const start=H.findIndex(h=>pic(h[0])===location.hash.slice(1).toLowerCase());
 let pos=Math.max(0,start),target=pos,cur=-1,hold=start>=0?6000:2600,last=performance.now(),drag=null;
 const mod=(a,b)=>((a%b)+b)%b,wrap=d=>mod(d+N/2,N)-N/2;
-function show(i){if(i===cur)return;cur=i;const [n,k]=H[i];document.body.style.setProperty('--c',k);$('name').textContent=n;$('dl').href=file(n);$('dlt').textContent=`Download ${n} in HD`;$('dl').classList.toggle('lt',n==='Pain');cards.forEach((c,j)=>c.classList.toggle('on',j===i))}
+function show(i){if(i===cur)return;cur=i;const [n,k]=H[i];document.body.style.setProperty('--c',k);$('name').textContent=n;$('dl').href=file(n);$('dlt').textContent=`Download ${n} in 4K`;$('dl').classList.toggle('lt',n==='Pain');cards.forEach((c,j)=>c.classList.toggle('on',j===i))}
 function draw(){const w=cards[0].offsetWidth;cards.forEach((c,i)=>{const d=wrap(i-pos),a=Math.abs(d);c.style.transform=`translate3d(${(Math.sign(d)*Math.min(a,1)*.74+Math.sign(d)*Math.max(0,a-1)*.5)*w}px,0,${-a*120}px) rotateY(${Math.max(-1,Math.min(1,-d))*32}deg)`;c.style.opacity=a>2.4?Math.max(0,1-(a-2.4)*2.5):1;c.style.zIndex=100-Math.round(a*10);c.style.filter=`brightness(${1-Math.min(a,2)*.28})`});show(mod(Math.round(pos),N))}
 function tick(t){const dt=Math.min(50,t-last);last=t;if(!drag){if(!still&&document.visibilityState==='visible'){hold-=dt;if(hold<=0){target=Math.round(target)+1;hold=2600}}pos+=(target-pos)*(1-Math.exp(-dt/(still?1:190)))}draw();requestAnimationFrame(tick)}
 const go=n=>{target=Math.round(target)+n;hold=6000};
